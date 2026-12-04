@@ -14,8 +14,10 @@ The shim checks the four-package graph, resolves `@connectrpc/connect` through t
 
 The shim writes a `[cursor_compat]` record to stderr. Read the JSON after the prefix:
 
-- `action` identifies a successful shim compatibility outcome: `patched`, `already_patched`, or `upstream_fixed`.
+- `action` identifies a successful shim compatibility outcome: `patched`, `already_patched`, or `upstream_fixed`. These three are the only `action` values the shim can emit.
 - `code` identifies a shim compatibility failure, not a provider-startup failure. On this path the shim logs the diagnostic and returns normally without aborting extension loading or making a request.
+
+When the shim left the target file untouched, expect either `upstream_fixed` (the resolved target already contains a registered safe signature) or a failure `code` such as `unsupported_graph` (the resolver refused the dependency graph). There is no separate action for "nothing to do".
 
 For example, this synthetic record means the shim could not resolve a required package:
 

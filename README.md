@@ -40,7 +40,9 @@ The extension performs its check when loaded. It does not expose a command or to
 
 ## Diagnostics
 
-Successful outcomes use `patched`, `already_patched`, `upstream_fixed`, or `not_applicable`. Failures use bounded codes such as `unsupported_graph`, `signature_mismatch`, `write_failed`, or `verify_failed`.
+Successful outcomes use `patched`, `already_patched`, or `upstream_fixed`; those are the only `action` values the shim writes. Failures use bounded codes such as `unsupported_graph`, `signature_mismatch`, `write_failed`, or `verify_failed`.
+
+When the shim left the target file untouched, look for `upstream_fixed` (the resolved file already carries a registered safe signature) or for a failure `code` such as `unsupported_graph` (the resolver refused the dependency graph). There is no separate action for "nothing to do".
 
 Example shape:
 

@@ -1,8 +1,10 @@
+// Exactly the success actions `applyPatchAtPath()` can return. Keep this list in
+// sync with that function and with the outcome list documented in README.md and
+// docs/usage.md.
 export const PATCH_ACTIONS = [
   "patched",
   "already_patched",
   "upstream_fixed",
-  "not_applicable",
 ] as const;
 
 export type PatchAction = (typeof PATCH_ACTIONS)[number];
