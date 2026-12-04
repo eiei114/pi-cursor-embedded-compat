@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.7] - 2026-12-05
+
+### Fixed
+
+- Document only the compatibility outcomes the shim can emit: drop the unreachable `not_applicable` action from `PATCH_ACTIONS`/`PatchAction` and align `README.md` and `docs/usage.md` on `patched`, `already_patched` and `upstream_fixed`, plus what to read when the target file was left untouched.
+
 ## [0.2.6] - 2026-11-07
 
 ### Changed
