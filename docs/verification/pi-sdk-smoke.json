@@ -372,6 +372,63 @@
           "passed": true
         }
       ]
+    },
+    {
+      "name": "happy_path_connect-1.7.0-pi-cursor-sdk-0.3.6",
+      "command": "npm run smoke:pi",
+      "exit_code": 0,
+      "passed": true,
+      "evidence": {
+        "stdout": "",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.3.6\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.3.6\",\"cursorSdk\":\"1.0.31\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+        "actual_exit_code": 0,
+        "actual_signal": null,
+        "process_exit_observed": true,
+        "timed_out": false,
+        "output_limit_exceeded": false,
+        "spawn_error": null,
+        "cleanup_action": null,
+        "compatibility_diagnostics": [
+          {
+            "source": "pi-cursor-embedded-compat",
+            "action": "patched",
+            "entryId": "connect-1.7.0-pi-cursor-sdk-0.3.6",
+            "target": "dist/esm/http-headers.js",
+            "graph": {
+              "piCursorSdk": "0.3.6",
+              "cursorSdk": "1.0.31",
+              "connect": "1.7.0",
+              "protobuf": "1.10.0"
+            }
+          }
+        ],
+        "target_sha256": "e1c96a4af7b9470cc2b7bceabae4deb0f26f73c81b12f8654944d54d5642f1bc",
+        "target_bytes": 2191,
+        "prior_processes": []
+      },
+      "assertions": [
+        {
+          "id": "feature_response",
+          "expected": "The actual Pi-loaded extension patches the fixture target, verifies its registered hash, and exits cleanly",
+          "observed": {
+            "diagnostic": {
+              "source": "pi-cursor-embedded-compat",
+              "action": "patched",
+              "entryId": "connect-1.7.0-pi-cursor-sdk-0.3.6",
+              "target": "dist/esm/http-headers.js",
+              "graph": {
+                "piCursorSdk": "0.3.6",
+                "cursorSdk": "1.0.31",
+                "connect": "1.7.0",
+                "protobuf": "1.10.0"
+              }
+            },
+            "target_sha256": "e1c96a4af7b9470cc2b7bceabae4deb0f26f73c81b12f8654944d54d5642f1bc",
+            "exit_code": 0
+          },
+          "passed": true
+        }
+      ]
     }
   ]
 }
