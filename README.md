@@ -33,7 +33,7 @@ pi install npm:pi-cursor-embedded-compat
 Load it before `pi-cursor-sdk` in an embedded Cursor profile:
 
 ```json
-["--no-extensions", "-e", "npm:pi-cursor-embedded-compat@0.2.7", "-e", "npm:pi-cursor-sdk"]
+["--no-extensions", "-e", "npm:pi-cursor-embedded-compat@0.2.8", "-e", "npm:pi-cursor-sdk"]
 ```
 
 The extension performs its check when loaded. It does not expose a command or tool.
@@ -41,6 +41,8 @@ The extension performs its check when loaded. It does not expose a command or to
 ## Diagnostics
 
 Successful outcomes use `patched`, `already_patched`, or `upstream_fixed`; those are the only `action` values the shim writes. Failures use bounded codes such as `unsupported_graph`, `signature_mismatch`, `write_failed`, or `verify_failed`.
+
+`observedSha256` appears on failure records for a target the shim read: the 64-hex-character SHA-256 of the observed content. It tells a maintainer which content hash to register, and it does not prove that the provider started, failed to start, or handled a request. `resolution_failed` and `unsupported_graph` records have no target content to hash, so they omit the field.
 
 When the shim left the target file untouched, look for `upstream_fixed` (the resolved file already carries a registered safe signature) or for a failure `code` such as `unsupported_graph` (the resolver refused the dependency graph). There is no separate action for "nothing to do".
 
