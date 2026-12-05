@@ -74,6 +74,12 @@ test("extension load and happy path require real diagnostic and target-file obse
   ]) {
     assert.equal(passed("happy_path", bad), false);
   }
+
+  const graphCase = "happy_path_connect-1.7.0-pi-cursor-sdk-0.3.6";
+  assert.deepEqual(behaviorAssertions(graphCase, goodRuntime).map((item) => item.id), ["feature_response"]);
+  assert.equal(passed(graphCase), true);
+  assert.equal(passed(graphCase, { ...goodRuntime, target_sha256: unchangedHash }), false);
+  assert.throws(() => behaviorAssertions("happy_path_unsupported", goodRuntime), /Unknown smoke case/);
 });
 
 test("handled error requires a clean Pi exit, exact diagnostic and no file mutation", () => {

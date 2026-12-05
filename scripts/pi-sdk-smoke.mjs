@@ -40,16 +40,39 @@ if (manifest.peerDependencies?.["@earendil-works/pi-coding-agent"] !== "*") {
 
 const piManifest = readJson(resolve(root, "node_modules/@earendil-works/pi-coding-agent/package.json"));
 const piCli = resolve(root, "node_modules/@earendil-works/pi-coding-agent", piManifest.bin.pi);
-const entry = SUPPORT_REGISTRY[0];
 const originalSource = readFileSync(resolve(root, "tests/fixtures/http-headers-connect-1.7.0.js"), "utf8");
-const patchedSource = originalSource.replace(entry.failureSignature, entry.replacement);
-const patchedSha256 = hash(patchedSource);
-if (patchedSha256 !== entry.patchedSha256) {
-  throw new Error("Smoke fixture no longer matches the registered patched hash");
+
+// The five lifecycle cases run the first registered graph; every further
+// SUPPORT_REGISTRY entry needs its own graph-named happy-path case.
+const SMOKE_CASE_NAMES = [
+  "extension_load",
+  "happy_path",
+  "error_path",
+  "reload_cleanup",
+  "host_shell",
+  "happy_path_connect-1.7.0-pi-cursor-sdk-0.3.6",
+];
+const coveredEntryIds = new Set([
+  SUPPORT_REGISTRY[0].id,
+  ...SMOKE_CASE_NAMES.flatMap((name) => name.startsWith("happy_path_") ? [name.slice("happy_path_".length)] : []),
+]);
+for (const entry of SUPPORT_REGISTRY) {
+  if (!coveredEntryIds.has(entry.id)) {
+    throw new Error(`SUPPORT_REGISTRY entry ${entry.id} has no smoke case; add a happy_path_${entry.id} case`);
+  }
 }
-const unknownSource = originalSource.replace("protoBase64.enc(bytes)", "protoBase64.enc(bytes, true)");
-if (unknownSource === originalSource || !unknownSource.includes(entry.failureSignature)) {
-  throw new Error("Smoke negative fixture must retain the registered failure signature while changing its hash");
+
+function deriveSources(entry) {
+  const patchedSource = originalSource.replace(entry.failureSignature, entry.replacement);
+  const patchedSha256 = hash(patchedSource);
+  if (patchedSha256 !== entry.patchedSha256) {
+    throw new Error(`Smoke fixture no longer matches the registered patched hash for ${entry.id}`);
+  }
+  const unknownSource = originalSource.replace("protoBase64.enc(bytes)", "protoBase64.enc(bytes, true)");
+  if (unknownSource === originalSource || !unknownSource.includes(entry.failureSignature)) {
+    throw new Error("Smoke negative fixture must retain the registered failure signature while changing its hash");
+  }
+  return { patchedSource, patchedSha256, unknownSource };
 }
 
 function writePackage(rootPath, name, version) {
@@ -59,7 +82,7 @@ function writePackage(rootPath, name, version) {
   return packagePath;
 }
 
-function createFixture(name, targetSource) {
+function createFixture(name, targetSource, entry) {
   const directory = mkdtempSync(join(smokeRoot, `${name} fixture `));
   const extensionPath = join(directory, "extensions", "index.ts");
   mkdirSync(dirname(extensionPath), { recursive: true });
@@ -261,7 +284,7 @@ function makeCase(name, run, targetPath, expected, additionalRuns = []) {
   const observation = {
     diagnostic,
     target_sha256: target.sha256,
-    expected_patched_sha256: patchedSha256,
+    expected_patched_sha256: expected.patchedSha256,
     expected_unchanged_sha256: expected.unchangedSha256,
     first_process_diagnostic: priorObservation.diagnostic,
     first_process_exit_code: priorObservation.exit_code,
@@ -323,29 +346,50 @@ const agentDir = mkdtempSync(join(smokeRoot, "isolated Pi config "));
 
 try {
   const cases = [];
+  const firstEntry = SUPPORT_REGISTRY[0];
+  const firstSources = deriveSources(firstEntry);
 
-  const loadFixture = createFixture("extension load", patchedSource);
+  const loadFixture = createFixture("extension load", firstSources.patchedSource, firstEntry);
   const loadRun = await runPi(loadFixture.extensionPath, loadFixture.directory, agentDir);
-  cases.push(makeCase("extension_load", loadRun, loadFixture.targetPath, { unchangedSha256: patchedSha256 }));
+  cases.push(makeCase("extension_load", loadRun, loadFixture.targetPath, {
+    patchedSha256: firstSources.patchedSha256,
+    unchangedSha256: firstSources.patchedSha256,
+  }));
 
-  const happyFixture = createFixture("happy path", originalSource);
+  const happyFixture = createFixture("happy path", originalSource, firstEntry);
   const happyRun = await runPi(happyFixture.extensionPath, happyFixture.directory, agentDir);
-  cases.push(makeCase("happy_path", happyRun, happyFixture.targetPath, {}));
+  cases.push(makeCase("happy_path", happyRun, happyFixture.targetPath, { patchedSha256: firstSources.patchedSha256 }));
 
-  const errorFixture = createFixture("error path", unknownSource);
+  const errorFixture = createFixture("error path", firstSources.unknownSource, firstEntry);
   const errorRun = await runPi(errorFixture.extensionPath, errorFixture.directory, agentDir);
-  cases.push(makeCase("error_path", errorRun, errorFixture.targetPath, { unchangedSha256: hash(unknownSource) }));
+  cases.push(makeCase("error_path", errorRun, errorFixture.targetPath, {
+    patchedSha256: firstSources.patchedSha256,
+    unchangedSha256: hash(firstSources.unknownSource),
+  }));
 
-  const reloadFixture = createFixture("reload cleanup", originalSource);
+  const reloadFixture = createFixture("reload cleanup", originalSource, firstEntry);
   const firstReloadRun = await runPi(reloadFixture.extensionPath, reloadFixture.directory, agentDir);
   const secondReloadRun = await runPi(reloadFixture.extensionPath, reloadFixture.directory, agentDir);
-  cases.push(makeCase("reload_cleanup", secondReloadRun, reloadFixture.targetPath, {}, [firstReloadRun]));
+  cases.push(makeCase("reload_cleanup", secondReloadRun, reloadFixture.targetPath, { patchedSha256: firstSources.patchedSha256 }, [firstReloadRun]));
 
-  const shellFixture = createFixture("native host shell", originalSource);
+  const shellFixture = createFixture("native host shell", originalSource, firstEntry);
   const shellRun = await runPi(shellFixture.extensionPath, shellFixture.directory, agentDir, true);
   cases.push(makeCase("host_shell", shellRun, shellFixture.targetPath, {
+    patchedSha256: firstSources.patchedSha256,
     shell: process.platform === "win32" ? "powershell.exe" : "/bin/sh",
   }));
+
+  const secondEntry = SUPPORT_REGISTRY[1];
+  const secondSources = deriveSources(secondEntry);
+  const secondGraphFixture = createFixture("second graph happy path", originalSource, secondEntry);
+  const secondGraphRun = await runPi(secondGraphFixture.extensionPath, secondGraphFixture.directory, agentDir);
+  cases.push(makeCase(`happy_path_${secondEntry.id}`, secondGraphRun, secondGraphFixture.targetPath, {
+    patchedSha256: secondSources.patchedSha256,
+  }));
+
+  if (cases.map((item) => item.name).join("\n") !== SMOKE_CASE_NAMES.join("\n")) {
+    throw new Error("Smoke cases drifted from the declared SMOKE_CASE_NAMES coverage list");
+  }
 
   const unexpectedLoadErrors = cases.filter((item) => item.hasLoadError).length;
   const unhandledErrors = cases.filter((item) => item.hasUnhandledError).length;

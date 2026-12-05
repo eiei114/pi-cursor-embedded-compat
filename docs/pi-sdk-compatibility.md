@@ -32,6 +32,12 @@ a second Pi process's reload response and clean exit, and the native shell
 boundary (PowerShell on Windows, `/bin/sh` on POSIX). Each Pi probe has a
 15-second deadline and records process exit.
 
+The five lifecycle cases run the first graph in `lib/registry.ts`. Every further
+registered graph needs its own graph-named happy path (for example
+`happy_path_connect-1.7.0-pi-cursor-sdk-0.3.6`), and the harness fails before any
+probe when a registry entry has no smoke case, so a new graph cannot land
+unproven against the real Pi loader.
+
 Verification is offline and does not invoke a model. Only the Cursor dependency
 graph and target file are synthetic. The pinned Pi SDK/host process, extension
 loader and code, dependency resolution, patch write/read-back, error handling,
