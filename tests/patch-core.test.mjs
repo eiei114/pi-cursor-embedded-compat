@@ -137,6 +137,12 @@ test("does not write when the transform produces an unexpected hash", () => {
   assertPreflightFailure(entry, () => source, "verify_failed");
 });
 
+function recordOf(result) {
+  const diagnostic = formatDiagnostic(result);
+  assert.match(diagnostic, /^\[cursor_compat\] \{/);
+  return JSON.parse(diagnostic.slice("[cursor_compat] ".length));
+}
+
 test("returns bounded structured diagnostics without file content", () => {
   const result = {
     ok: false,
@@ -150,6 +156,66 @@ test("returns bounded structured diagnostics without file content", () => {
   assert.match(diagnostic, /^\[cursor_compat\] \{/);
   assert.match(diagnostic, /"code":"unsupported_graph"/);
   assert.doesNotMatch(diagnostic, /protoBase64|source content|C:\\Users/);
+});
+
+test("reports the observed content hash in the signature-mismatch record", async () => {
+  const entry = entryFor();
+  const unknown = fixture.replace("protoBase64.enc(bytes)", "protoBase64.enc(bytes, true)");
+  const { targetPath } = await tempTarget(unknown);
+
+  const result = applyPatchAtPath(targetPath, entry);
+  const diagnostic = formatDiagnostic(result);
+  const record = recordOf(result);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "signature_mismatch");
+  assert.deepEqual(Object.keys(record), [
+    "source",
+    "code",
+    "entryId",
+    "target",
+    "graph",
+    "observedSha256",
+    "message",
+  ]);
+  assert.equal(record.observedSha256, sha256(await readFile(targetPath, "utf8")));
+  assert.match(diagnostic, /"observedSha256":"[0-9a-f]{64}"/);
+  assert.doesNotMatch(diagnostic, /protoBase64|source content|C:\\Users/);
+});
+
+test("keeps resolution failures without an observed hash", () => {
+  const result = {
+    ok: false,
+    code: "resolution_failed",
+    message: "required package could not be resolved: @cursor/sdk",
+  };
+
+  const diagnostic = formatDiagnostic(result);
+
+  assert.match(diagnostic, /"code":"resolution_failed"/);
+  assert.doesNotMatch(diagnostic, /observedSha256/);
+  assert.deepEqual(Object.keys(recordOf(result)), ["source", "code", "message"]);
+});
+
+test("keeps success records on their existing shape and field order", async () => {
+  const entry = entryFor();
+  const upstream = `${safeSignature}\nconst protoBase64 = protobufModule.protoBase64;\n`;
+  const { targetPath } = await tempTarget(fixture);
+  const { targetPath: upstreamPath } = await tempTarget(upstream);
+
+  const records = [
+    recordOf(applyPatchAtPath(targetPath, entry)),
+    recordOf(applyPatchAtPath(targetPath, entry)),
+    recordOf(applyPatchAtPath(upstreamPath, entry)),
+  ];
+
+  assert.deepEqual(
+    records.map((record) => record.action),
+    ["patched", "already_patched", "upstream_fixed"],
+  );
+  for (const record of records) {
+    assert.deepEqual(Object.keys(record), ["source", "action", "entryId", "target", "graph"]);
+  }
 });
 
 test("maps write and read-back failures to bounded codes", () => {
