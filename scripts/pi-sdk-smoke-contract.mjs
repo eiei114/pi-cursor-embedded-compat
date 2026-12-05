@@ -64,7 +64,7 @@ export function behaviorAssertions(name, observation) {
     )];
   }
 
-  if (name === "happy_path") {
+  if (name === "happy_path" || /^happy_path_connect-[\d.]+-pi-cursor-sdk-[\d.]+$/.test(name)) {
     const passed = validDiagnostic(diagnostic)
       && diagnostic.action === "patched"
       && observation.target_sha256 === observation.expected_patched_sha256
