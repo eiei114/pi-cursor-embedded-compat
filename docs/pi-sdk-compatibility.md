@@ -1,20 +1,24 @@
-## Pi SDK 1.5.0 compatibility
+## Pi SDK 1.8.0 compatibility
 
 This package is verified with the frozen SDK versions:
 
-- `@earendil-works/pi-agent-core`: `1.5.0`
-- `@earendil-works/pi-ai`: `1.5.0`
-- `@earendil-works/pi-coding-agent`: `1.5.0`
-- `@earendil-works/pi-tui`: `1.5.0`
+- `@earendil-works/pi-agent-core`: `1.8.0`
+- `@earendil-works/pi-ai`: `1.8.0`
+- `@earendil-works/pi-coding-agent`: `1.8.0`
+- `@earendil-works/pi-tui`: `1.8.0`
 
 These exact versions are development and verification pins only. The public
 `@earendil-works/pi-coding-agent` peer range remains `*`. The upstream
-[Pi v1.5.0 release notes](https://github.com/earendil-works/pi/releases/tag/v1.5.0)
-include a breaking change to tool-argument validation, but this extension
-registers no tools and does not use TypeBox schemas. It only uses `ExtensionAPI`
-as a type-only import; its runtime compatibility path uses Node APIs and does
+[Pi v1.8.0 release notes](https://github.com/earendil-works/pi/releases/tag/v1.8.0)
+list three breaking changes, none of which affects this extension: it does not
+call `getShellConfig()` (the smoke harness launches the pinned CLI directly
+through PowerShell or `/bin/sh`), does not use `SessionManager` (the smoke
+runs with `--no-session` in an isolated agent directory), and ships no
+`models.json` entries that use the renamed OpenRouter image API. It registers
+no tools and does not use TypeBox schemas; it only uses `ExtensionAPI` as a
+type-only import, its runtime compatibility path uses Node APIs, and it does
 not register Pi events, tools, or commands. No deprecated API used by this
-extension needs replacement. The v1.5.0 smoke below verifies the extension
+extension needs replacement. The v1.8.0 smoke below verifies the extension
 against the actual pinned host. The template baseline's verified Pi SDK 1.2.0
 migration notes remain relevant historical context.
 

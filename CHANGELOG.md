@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.8] - 2026-12-09
+
+### Changed
+
+- Verify Pi SDK 1.8.0 compatibility (development and smoke pins, Windows `pi-sdk-behavior-v2` evidence) and keep the public Pi coding-agent peer range unchanged.
+
 ## [0.2.7] - 2026-12-05
 
 ### Fixed
