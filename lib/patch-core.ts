@@ -228,6 +228,7 @@ export function formatDiagnostic(result: PatchResult | ResolutionFailure): strin
           entryId: "entryId" in result ? result.entryId : undefined,
           target: "targetRelativePath" in result ? result.targetRelativePath : undefined,
           graph: result.graph,
+          observedSha256: "observedSha256" in result ? result.observedSha256 : undefined,
           message: result.message,
         }),
   };
