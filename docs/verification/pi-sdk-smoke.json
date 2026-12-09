@@ -2,10 +2,10 @@
   "schema_version": 1,
   "verification_contract": "pi-sdk-behavior-v2",
   "sdk_versions": {
-    "@earendil-works/pi-agent-core": "1.5.0",
-    "@earendil-works/pi-ai": "1.5.0",
-    "@earendil-works/pi-coding-agent": "1.5.0",
-    "@earendil-works/pi-tui": "1.5.0"
+    "@earendil-works/pi-agent-core": "1.8.0",
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0"
   },
   "platform": "win32",
   "model_inference": "none; actual pinned Pi host and extension lifecycle with a local deterministic Cursor dependency/file fixture",
@@ -20,7 +20,7 @@
       "passed": true,
       "evidence": {
         "stdout": "",
-        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"already_patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"already_patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
         "actual_exit_code": 0,
         "actual_signal": null,
         "process_exit_observed": true,
@@ -77,7 +77,7 @@
       "passed": true,
       "evidence": {
         "stdout": "",
-        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
         "actual_exit_code": 0,
         "actual_signal": null,
         "process_exit_observed": true,
@@ -134,7 +134,7 @@
       "passed": true,
       "evidence": {
         "stdout": "",
-        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"code\":\"signature_mismatch\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"},\"message\":\"known failure signature found under an unregistered content hash\"}\n",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"code\":\"signature_mismatch\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"},\"message\":\"known failure signature found under an unregistered content hash\"}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
         "actual_exit_code": 0,
         "actual_signal": null,
         "process_exit_observed": true,
@@ -197,7 +197,7 @@
       "passed": true,
       "evidence": {
         "stdout": "",
-        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"already_patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"already_patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
         "actual_exit_code": 0,
         "actual_signal": null,
         "process_exit_observed": true,
@@ -224,7 +224,7 @@
         "prior_processes": [
           {
             "stdout": "",
-            "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+            "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
             "actual_exit_code": 0,
             "process_exit_observed": true,
             "timed_out": false,
@@ -321,7 +321,7 @@
       "passed": true,
       "evidence": {
         "stdout": "",
-        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.2.0\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.2.0\",\"cursorSdk\":\"1.0.23\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
         "actual_exit_code": 0,
         "actual_signal": null,
         "process_exit_observed": true,
@@ -380,7 +380,7 @@
       "passed": true,
       "evidence": {
         "stdout": "",
-        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.3.6\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.3.6\",\"cursorSdk\":\"1.0.31\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\n",
+        "stderr": "[cursor_compat] {\"source\":\"pi-cursor-embedded-compat\",\"action\":\"patched\",\"entryId\":\"connect-1.7.0-pi-cursor-sdk-0.3.6\",\"target\":\"dist/esm/http-headers.js\",\"graph\":{\"piCursorSdk\":\"0.3.6\",\"cursorSdk\":\"1.0.31\",\"connect\":\"1.7.0\",\"protobuf\":\"1.10.0\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4205-d8b254cef8ef\\workdir\\pi-cursor-embedded-compat\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n",
         "actual_exit_code": 0,
         "actual_signal": null,
         "process_exit_observed": true,

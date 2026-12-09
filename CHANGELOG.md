@@ -1,10 +1,16 @@
 # Changelog
 
-## [0.2.8] - 2026-12-05
+## [0.2.9] - 2026-12-09
 
 ### Fixed
 
 - Report the observed SHA-256 in failure diagnostics: `formatDiagnostic` now includes `observedSha256` on failure records that read target content (`signature_mismatch`, `verify_failed`, `write_failed`), so a maintainer sees the exact hash to register for new content. Resolution failures (`resolution_failed`, `unsupported_graph`) have no target content and keep omitting the field. The record stays a bounded single line with no source contents.
+
+## [0.2.8] - 2026-12-09
+
+### Changed
+
+- Verify Pi SDK 1.8.0 compatibility (development and smoke pins, Windows `pi-sdk-behavior-v2` evidence) and keep the public Pi coding-agent peer range unchanged.
 
 ## [0.2.7] - 2026-12-05
 
